@@ -1,0 +1,27 @@
+# Build output
+target/
+
+# Secrets
+.env
+.env.*
+
+# Git
+.git
+.gitignore
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Docker files
+Dockerfile
+.dockerignore

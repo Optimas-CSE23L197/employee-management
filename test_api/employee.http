@@ -1,0 +1,63 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### SERVER CONFIGURATION
+@baseUrl = http://localhost:8080
+@employeeId = 1
+
+### 1. Get All Employees
+GET {{baseUrl}}/employee
+Accept: application/json
+
+### 2. Get Single Employee
+GET {{baseUrl}}/employee/{{employeeId}}
+Accept: application/json
+
+### 3. Register Employee
+POST {{baseUrl}}/employee
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "role": "EMPLOYEE",
+  "username": "jhondoe",
+  "password": "jhon@123",
+  "email": "jhon@example.com",
+  "dob": "2000-05-15",
+  "photo": "jhon.png"
+}
+
+### 4. Update Employee
+PATCH {{baseUrl}}/employee/{{employeeId}}
+Content-Type: application/json
+
+{
+  "name": "Jhon Update",
+  "role": "ADMIN",
+  "username": "jhonupdate",
+  "password": "jhon@123",
+  "email": "jhon.update@example.com",
+  "dob": "2000-05-15",
+  "photo": "jhon-update.png"
+}
+
+### 5. Delete Employee
+DELETE {{baseUrl}}/employee/{{employeeId}}
+
+### 6. Test Invalid Employee
+GET {{baseUrl}}/employee/888888
+
+### 7. Test Duplicate username
+POST {{baseUrl}}/employee
+Content-Type: application/json
+
+{
+    "name": "Another John",
+    "role": "EMPLOYEE",
+    "username": "johndoe",
+    "password": "Test@123",
+    "email": "another@example.com",
+    "dob": "2001-01-10",
+    "photo": "another.jpg"
+}
