@@ -30,7 +30,7 @@ jobs:
           --health-retries 5
 
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresqi://localhost:5432/testdb
+      SPRING_DATASOURCE_URL: jdbc:postgresqi://postgres:5432/testdb
       SPRING_DATASOURCE_USERNAME: test
       SPRING_DATASOURSE_PASSWORD: test
 
